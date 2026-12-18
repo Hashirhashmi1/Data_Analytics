@@ -1,1 +1,62 @@
+# Customer Shopping Behavior Analysis
 
+An end-to-end data analysis project that studies customer shopping behavior using **Python, MySQL and Power BI**.
+
+## Project Overview
+The dataset contains **3,900 purchases** and **18 columns** (customer details, purchase details and shopping behavior). The goal is to understand spending patterns, customer segments, product preferences and subscription behavior to support business decisions.
+
+## Tools Used
+- **Python** (pandas, SQLAlchemy, PyMySQL) for cleaning and analysis
+- **MySQL** (MySQL Workbench) for SQL analysis
+- **Power BI** for the interactive dashboard
+
+## Workflow
+1. **Data cleaning (Python):**
+   - Loaded the CSV with pandas and checked it with `df.info()` and `df.describe()`
+   - Filled 37 missing Review Rating values using the median rating of each category
+   - Renamed columns to snake_case
+   - Created `age_group` and `purchase_frequency_days` columns
+   - Dropped `promo_code_used` because it duplicated `discount_applied`
+2. **Database:** loaded the cleaned DataFrame into MySQL with `df.to_sql()`
+3. **SQL analysis:** answered 10 business questions, including:
+   - Revenue by gender and by age group
+   - Top products by rating and top 3 products per category
+   - Discount-dependent products
+   - Subscribers vs. non-subscribers
+   - Customer segmentation (New, Returning, Loyal)
+   - Standard vs. Express shipping
+4. **Dashboard:** built an interactive Power BI dashboard with filters for subscription status, gender, category and shipping type
+
+## Key Insights
+- Male customers generated more revenue than female customers.
+- About 73% of customers are non-subscribers.
+- Most customers fall in the **Loyal** segment.
+- Young Adults bring in the highest revenue among age groups.
+- Express shipping orders have a slightly higher average purchase amount than Standard.
+
+## Business Recommendations
+- **Boost subscriptions** by promoting exclusive subscriber benefits.
+- **Run loyalty programs** to reward repeat buyers.
+- **Review the discount policy** to balance sales with margins.
+- **Promote top-rated and best-selling products** in campaigns.
+- **Target high-revenue age groups** and express-shipping users.
+
+## Dashboard
+![Dashboard](dashboard.png)
+
+*(Add a screenshot of your Power BI dashboard named `dashboard.png` to the repository.)*
+
+## Repository Files
+- `Customer Behavior.ipynb`: Python notebook (data cleaning and loading into MySQL)
+- `Customer Behavior SQL quires.sql`: SQL queries
+- `Customer behavior Dashboard.pbix`: Power BI dashboard file
+- `Customer behavior Dataset.csv`: dataset
+- `Customer Behavior ppt.pdf`: project report
+
+## How to Run
+1. Install the packages: `pip install pandas sqlalchemy pymysql`
+2. Create a MySQL database named `customer_behavior`
+3. Open the notebook, enter **your own** MySQL password, and run all cells
+4. Connect Power BI to the `customer_behavior` database
+
+> **Note:** never upload your real database password to GitHub.
